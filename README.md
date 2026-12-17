@@ -18,7 +18,7 @@ No browser, no DHgate login. Plain HTTP over DHgate's public listing pages, 40 p
 ## Quick start (Python)
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 ```python
@@ -33,7 +33,7 @@ run = client.actor("rel8ble/dhgate-scraper").call(run_input={
     "maxPrice": 15,
 })
 
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["priceText"], item["moqText"], item["soldCount"], item["sellerName"], item["title"][:60])
 ```
 

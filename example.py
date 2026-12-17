@@ -24,7 +24,7 @@ def run(keywords):
         "maxResultsPerSearch": MAX_PER_KEYWORD,
         "includeAds": True,
     })
-    return list(client.dataset(run_info["defaultDatasetId"]).iterate_items())
+    return list(client.dataset(run_info.default_dataset_id).iterate_items())
 
 
 def write_csv(items, path="dhgate_products.csv"):
